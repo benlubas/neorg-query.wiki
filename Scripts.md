@@ -1,11 +1,11 @@
-Some simple scripts to automate system tasks.
+_Some simple scripts to automate system tasks._
 
 ---
 
 <details>
 <summary> Allows you to select a file belonging to a specific category. </summary>
 
-This very simple script uses two telescope pickers.
+This very simple script uses two telescope pickers; first pick the category and then the note you want to open.
 
 ```lua
 local pickers = require "telescope.pickers"
@@ -91,6 +91,19 @@ function Pick_note_by_category(category)
 end
 ```
 
-First pick the category and then the note you want to open
+Details:
 
+This script mainly uses two Neorg-query inner functions:
+
+- To list all the categories:
+
+```lua
+require "neorg_query.api".all_categories()
+```
+
+- To list notes within a category:
+
+```lua
+require "neorg_query.api".category_query()
+```
 </details>
