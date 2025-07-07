@@ -36,3 +36,14 @@ SELECT (SELECT count(*) FROM docs) AS c, (SELECT count(distinct(name)) FROM cate
 format string: `Docs: *${c}*, Categories: *${c2}*`
 
 </details>
+
+<details>
+<summary> List all categories </summary>
+
+```sql
+SELECT DISTINCT c.name FROM docs d JOIN categories c ON c.file_id = d.id ORDER BY c.name ASC
+```
+
+format string: `${name}`
+
+</details>
