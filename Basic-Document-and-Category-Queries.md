@@ -47,3 +47,14 @@ SELECT DISTINCT c.name FROM docs d JOIN categories c ON c.file_id = d.id ORDER B
 format string: `${name}`
 
 </details>
+
+<details>
+<summary> List all categories with alphabetical order for accented letters (in french)</summary>
+
+```sql
+SELECT DISTINCT c.name FROM docs d JOIN categories c ON c.file_id = d.id ORDER BY REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(UPPER(c.name), 'À', 'A'), 'É', 'E'), 'È', 'E'), 'Ê', 'E'), 'Ç', 'C') ASC;|`
+```
+
+format string: `${name}`
+
+</details>
