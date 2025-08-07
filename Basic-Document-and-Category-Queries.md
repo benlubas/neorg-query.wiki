@@ -58,3 +58,18 @@ SELECT DISTINCT c.name FROM docs d JOIN categories c ON c.file_id = d.id ORDER B
 format string: `${name}`
 
 </details>
+
+<details>
+<summary> List notes that belong to several categories </summary>
+
+```sql
+SELECT * FROM docs d
+JOIN categories c ON c.file_id = d.id
+WHERE c.name IN ("Neorg", "Module", "Query")
+GROUP BY d.id
+HAVING COUNT(DISTINCT c.name) = 3
+```
+
+format string: `{:${path:$}:}[${title|description|path:t}]`
+
+</details>
